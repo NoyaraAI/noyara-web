@@ -117,12 +117,31 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.waitlist-page {
+  --primary: oklch(0.93 0.27 126);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.88 0 0);
+}
+
+.waitlist-email-input {
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklch, var(--secondary) 90%, transparent);
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  backdrop-filter: blur(4px);
+}
+
+.waitlist-page main:has([data-waitlist-success]) .waitlist-benefits {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-hidden;
   }
   html {
     @apply font-sans;
