@@ -4,9 +4,6 @@ import { useState, type FormEvent } from "react"
 import { Check, LoaderCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { WAITLIST } from "@/modules/waitlist/constants"
 
 type WaitlistResponse = {
   ok?: boolean
@@ -48,11 +45,15 @@ export function WaitlistForm() {
 
   if (status === "success") {
     return (
-      <section data-waitlist-success className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 rounded-2xl border border-white/50 bg-white/80 px-5 py-5 text-center shadow-xl shadow-black/10 backdrop-blur-md" aria-live="polite">
+      <section
+        data-waitlist-success
+        className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 rounded-2xl border border-white/50 bg-white/80 px-5 py-5 text-center shadow-xl shadow-black/10 backdrop-blur-md"
+        aria-live="polite"
+      >
         <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <Check aria-hidden="true" />
         </span>
-        <h2 className="text-base font-semibold tracking-tight sm:text-lg">{WAITLIST.successMessage}</h2>
+        <h2 className="text-base font-semibold tracking-tight sm:text-lg">Thank you for joining the early waitlist. We’ll notify you soon.</h2>
       </section>
     )
   }
@@ -62,18 +63,18 @@ export function WaitlistForm() {
   return (
     <form
       className="relative mx-auto w-full max-w-[640px]"
-      action={WAITLIST.endpoint}
+      action="/api/waitlist"
       method="POST"
       onSubmit={handleSubmit}
     >
-      <FieldGroup className="gap-2 sm:flex-row sm:gap-3">
-        <Field className="min-w-0 flex-1 gap-0" data-invalid={status === "error"} data-disabled={isSubmitting}>
-          <FieldLabel className="sr-only" htmlFor="waitlist-email">
+      <div className="flex w-full flex-col gap-2 sm:flex-row sm:gap-3">
+        <div className="relative min-w-0 flex-1">
+          <label className="sr-only" htmlFor="waitlist-email">
             Email address
-          </FieldLabel>
-          <Input
+          </label>
+          <input
             id="waitlist-email"
-            className="waitlist-email-input h-14 min-h-14"
+            className="waitlist-email-input h-14 min-h-14 w-full border border-input outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
             name="email"
             type="email"
             inputMode="email"
@@ -84,17 +85,19 @@ export function WaitlistForm() {
             disabled={isSubmitting}
             required
           />
-          <FieldError id="waitlist-message" className="absolute top-full mt-1 w-full" aria-live="polite">
+          <p
+            id="waitlist-message"
+            className="absolute top-full mt-1 w-full text-sm text-destructive"
+            aria-live="polite"
+          >
             {message}
-          </FieldError>
-        </Field>
+          </p>
+        </div>
         <Button className="h-14 min-h-14 px-7 text-base sm:min-w-50" type="submit" size="lg" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <LoaderCircle className="animate-spin" data-icon="inline-start" />
-          ) : null}
+          {isSubmitting ? <LoaderCircle className="animate-spin" data-icon="inline-start" /> : null}
           {isSubmitting ? "Joining…" : "Join Waitlist"}
         </Button>
-      </FieldGroup>
+      </div>
       <input className="hidden" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
     </form>
   )
